@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        
+        const createInterface = (name, methods) => {
+            if (!Array.isArray(methods)) {
+                throw new Error(`methods must be an array of strings`);
+            }
+            return {
+                name,
+                methods
+            }
+        }
+        const implementInterfaces = (instance, ...interfaces) => {
+            if (typeof instance != "object") {
+                throw new Error(
+                    `instance must be a Class`
+                );
+            }
+            interfaces = interfaces.filter(_ => _);
+            interfaces.forEach(({ name, methods }) => {
+                methods.forEach(methodName => {
+                    if (typeof instance[methodName] !== "function") {
+                        throw new Error(
+                            `Class "${instance.constructor.name}" must implement "${methodName}" for "${name}" interface`
+                        );
+                    }
+                });
+            });
+        }
+        const IPerson = createInterface("IPerson", ["getNameAsync", "getName", "getAge"]);
+        const IMove = createInterface("IMove", ["move"]);
+        class Person {
+            constructor() {
+                implementInterfaces(this, null, IMove, IPerson)
+            }
+            async getNameAsync() {
+                console("getNameAsync")
+            }
+            async getName() {
+
+            }
+            move() { }
+        }
+        const p = new Person();
+
+
+    </script>
+</body>
+
+</html>
